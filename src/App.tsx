@@ -187,12 +187,18 @@ export default function App() {
       <section className="relative pt-0 pb-[40px] md:pb-[56px] overflow-hidden">
         <div className="w-full relative z-10 flex flex-col items-center">
           <div className="w-full mb-8">
-            <img 
-              src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-18-2026-11_30_57-PM.png" 
-              alt="GadgetFix Service" 
-              className="w-full h-auto object-cover shadow-2xl"
-              referrerPolicy="no-referrer"
-            />
+            <picture className="block w-full">
+              <source
+                media="(min-width: 768px)"
+                srcSet="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/12/Gemini_Generated_Image_19ac1dfae8375287-scaled.jpeg"
+              />
+              <img 
+                src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-18-2026-11_30_57-PM.png" 
+                alt="GadgetFix Service" 
+                className="w-full h-auto object-cover shadow-2xl"
+                referrerPolicy="no-referrer"
+              />
+            </picture>
           </div>
 
           <div className="container mx-auto px-[16px] max-w-[1280px] flex flex-col sm:flex-row gap-[16px] justify-center w-full">
