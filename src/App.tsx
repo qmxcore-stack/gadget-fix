@@ -79,7 +79,7 @@ export default function App() {
           <div className="flex items-center gap-6 text-gray-400">
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-[#ff3b00]" />
-              <span>+60 12-345 6789</span>
+              <span>017-245 0285</span>
             </div>
             <div className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-[#ff3b00]" />
@@ -411,7 +411,7 @@ export default function App() {
                   <MapPin className="w-5 h-5 text-[#ff3b00] flex-shrink-0 md:order-2 md:mt-1" />
                 </li>
                 <li className="flex flex-col md:flex-row items-center md:items-start gap-2 md:gap-4 text-gray-400 text-center md:text-right">
-                  <span className="md:order-1 flex-1">(60) 13 866 0098</span>
+                  <span className="md:order-1 flex-1">017-245 0285</span>
                   <Phone className="w-5 h-5 text-[#ff3b00] flex-shrink-0 md:order-2" />
                 </li>
                 <li className="flex flex-col md:flex-row items-center md:items-start gap-2 md:gap-4 text-gray-400 text-center md:text-right">
