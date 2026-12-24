@@ -1,0 +1,138 @@
+export interface ImageAsset {
+  webp: string;
+  fallback: string;
+  fallbackType: 'image/jpeg' | 'image/png';
+  remoteBackup: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export const SITE_IMAGES = {
+  logo: {
+    webp: '/images/logo.webp',
+    fallback: '/images/logo.png',
+    fallbackType: 'image/png',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/logo.webp',
+    width: 302,
+    height: 70,
+    alt: 'Logo',
+  },
+  mobileMenuPhones: {
+    webp: '/images/phones-half.webp',
+    fallback: '/images/phones-half.png',
+    fallbackType: 'image/png',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/phones-half.webp',
+    width: 800,
+    height: 166,
+    alt: 'Gadget Repair',
+  },
+  heroDesktop: {
+    webp: '/images/hero-desktop.webp',
+    fallback: '/images/hero-desktop.jpg',
+    fallbackType: 'image/jpeg',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/12/Gemini_Generated_Image_19ac1dfae8375287-scaled.jpeg',
+    width: 2048,
+    height: 1152,
+    alt: 'GadgetFix Service',
+  },
+  heroMobile: {
+    webp: '/images/hero-mobile.webp',
+    fallback: '/images/hero-mobile.jpg',
+    fallbackType: 'image/jpeg',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-18-2026-11_30_57-PM.png',
+    width: 941,
+    height: 1672,
+    alt: 'GadgetFix Service',
+  },
+  promoBanner: {
+    webp: '/images/promo-banner.webp',
+    fallback: '/images/promo-banner.jpg',
+    fallbackType: 'image/jpeg',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/593f30e0-4ac2-4e4f-a90f-720f28e84bf4.png',
+    width: 1086,
+    height: 1448,
+    alt: 'Promo Banner',
+  },
+  serviceSkrin: {
+    webp: '/images/service-skrin.webp',
+    fallback: '/images/service-skrin.jpg',
+    fallbackType: 'image/jpeg',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/Screenshot-2026-08-27-at-01.05.39.png',
+    width: 800,
+    height: 728,
+    alt: 'Tukar Skrin',
+  },
+  serviceBateri: {
+    webp: '/images/service-bateri.webp',
+    fallback: '/images/service-bateri.jpg',
+    fallbackType: 'image/jpeg',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/961658c5-d6fc-4c89-8f9c-27e1b79299ed.jpeg',
+    width: 800,
+    height: 800,
+    alt: 'Tukar Bateri',
+  },
+  serviceAir: {
+    webp: '/images/service-air.webp',
+    fallback: '/images/service-air.jpg',
+    fallbackType: 'image/jpeg',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/8f73614d-b343-467a-b419-54c62f342b6a.jpeg',
+    width: 800,
+    height: 800,
+    alt: 'Baiki Kerosakan Air',
+  },
+  servicePortCas: {
+    webp: '/images/service-port-cas.webp',
+    fallback: '/images/service-port-cas.jpg',
+    fallbackType: 'image/jpeg',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/fbf545b7-d11a-4228-97a2-1e827c3296e1.jpeg',
+    width: 800,
+    height: 800,
+    alt: 'Baiki Port Cas',
+  },
+  serviceSpeaker: {
+    webp: '/images/service-speaker.webp',
+    fallback: '/images/service-speaker.jpg',
+    fallbackType: 'image/jpeg',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/7e7fd82b-829f-4939-9312-35db85e1fd82.jpeg',
+    width: 800,
+    height: 800,
+    alt: 'Baiki Speaker & Audio',
+  },
+  serviceKamera: {
+    webp: '/images/service-kamera.webp',
+    fallback: '/images/service-kamera.jpg',
+    fallbackType: 'image/jpeg',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ab5ed495-ceae-401a-a168-42a63fa6857a.jpeg',
+    width: 800,
+    height: 800,
+    alt: 'Baiki Kamera',
+  },
+  serviceButang: {
+    webp: '/images/service-butang.webp',
+    fallback: '/images/service-butang.jpg',
+    fallbackType: 'image/jpeg',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/9be4884e-9e22-454e-80f3-1011fff74148.jpeg',
+    width: 800,
+    height: 800,
+    alt: 'Baiki Butang',
+  },
+  serviceHeadphone: {
+    webp: '/images/service-headphone.webp',
+    fallback: '/images/service-headphone.jpg',
+    fallbackType: 'image/jpeg',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/images.jpeg',
+    width: 516,
+    height: 388,
+    alt: 'Baiki Headphone Jack',
+  },
+  serviceTakHidup: {
+    webp: '/images/service-tak-hidup.webp',
+    fallback: '/images/service-tak-hidup.jpg',
+    fallbackType: 'image/jpeg',
+    remoteBackup: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ee0f7e5c-7c3f-421f-b9df-e2c57f7568cb.jpeg',
+    width: 800,
+    height: 800,
+    alt: 'Telefon Tak Boleh Hidup',
+  },
+} as const satisfies Record<string, ImageAsset>;

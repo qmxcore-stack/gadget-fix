@@ -37,11 +37,19 @@ import {
   Headphones,
   Power
 } from 'lucide-react';
+import { SITE_IMAGES, type ImageAsset } from './data/images';
+import { ReliableImage, ResponsiveHeroPicture } from './components/ReliableImage';
 
 export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hasOpenedMobileMenu, setHasOpenedMobileMenu] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
+
+  const openMobileMenu = () => {
+    setHasOpenedMobileMenu(true);
+    setMobileMenuOpen(true);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,17 +59,22 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const services = [
-    { title: 'Tukar Skrin', icon: Smartphone, desc: 'Skrin retak, pecah, bergaris atau tidak berfungsi.', image: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/Screenshot-2026-08-27-at-01.05.39.png' },
-    { title: 'Tukar Bateri', icon: Battery, desc: 'Bateri cepat habis, kembung, panas atau telefon mudah mati.', image: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/961658c5-d6fc-4c89-8f9c-27e1b79299ed.jpeg' },
-    { title: 'Baiki Kerosakan Air', icon: Droplet, desc: 'Pemeriksaan dan pembaikan telefon yang terkena air.', image: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/8f73614d-b343-467a-b419-54c62f342b6a.jpeg' },
-    { title: 'Baiki Port Cas', icon: Plug, desc: 'Telefon susah dicas, charging perlahan atau port longgar.', image: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/fbf545b7-d11a-4228-97a2-1e827c3296e1.jpeg' },
-    { title: 'Baiki Speaker & Audio', icon: Volume2, desc: 'Masalah speaker, bunyi perlahan, pecah atau tiada bunyi.', image: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/7e7fd82b-829f-4939-9312-35db85e1fd82.jpeg' },
-    { title: 'Baiki Kamera', icon: Camera, desc: 'Kamera kabur, tidak fokus atau kamera depan/belakang tidak berfungsi.', image: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ab5ed495-ceae-401a-a168-42a63fa6857a.jpeg' },
-    { title: 'Baiki Butang', icon: MousePointerClick, desc: 'Masalah Power Button, Volume Button, Home Button dan butang lain.', image: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/9be4884e-9e22-454e-80f3-1011fff74148.jpeg' },
+  const services: Array<{
+    title: string;
+    icon: React.ComponentType<{ className?: string }>;
+    desc: string;
+    image?: ImageAsset;
+  }> = [
+    { title: 'Tukar Skrin', icon: Smartphone, desc: 'Skrin retak, pecah, bergaris atau tidak berfungsi.', image: SITE_IMAGES.serviceSkrin },
+    { title: 'Tukar Bateri', icon: Battery, desc: 'Bateri cepat habis, kembung, panas atau telefon mudah mati.', image: SITE_IMAGES.serviceBateri },
+    { title: 'Baiki Kerosakan Air', icon: Droplet, desc: 'Pemeriksaan dan pembaikan telefon yang terkena air.', image: SITE_IMAGES.serviceAir },
+    { title: 'Baiki Port Cas', icon: Plug, desc: 'Telefon susah dicas, charging perlahan atau port longgar.', image: SITE_IMAGES.servicePortCas },
+    { title: 'Baiki Speaker & Audio', icon: Volume2, desc: 'Masalah speaker, bunyi perlahan, pecah atau tiada bunyi.', image: SITE_IMAGES.serviceSpeaker },
+    { title: 'Baiki Kamera', icon: Camera, desc: 'Kamera kabur, tidak fokus atau kamera depan/belakang tidak berfungsi.', image: SITE_IMAGES.serviceKamera },
+    { title: 'Baiki Butang', icon: MousePointerClick, desc: 'Masalah Power Button, Volume Button, Home Button dan butang lain.', image: SITE_IMAGES.serviceButang },
     { title: 'Masalah Signal', icon: Wifi, desc: 'Signal lemah, tiada signal atau masalah sambungan rangkaian.' },
-    { title: 'Baiki Headphone Jack', icon: Headphones, desc: 'Masalah audio melalui earphone atau headphone tidak dapat dikesan.', image: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/images.jpeg' },
-    { title: 'Telefon Tak Boleh Hidup', icon: Power, desc: 'Diagnosis masalah telefon yang mati atau gagal dihidupkan.', image: 'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ee0f7e5c-7c3f-421f-b9df-e2c57f7568cb.jpeg' },
+    { title: 'Baiki Headphone Jack', icon: Headphones, desc: 'Masalah audio melalui earphone atau headphone tidak dapat dikesan.', image: SITE_IMAGES.serviceHeadphone },
+    { title: 'Telefon Tak Boleh Hidup', icon: Power, desc: 'Diagnosis masalah telefon yang mati atau gagal dihidupkan.', image: SITE_IMAGES.serviceTakHidup },
   ];
 
   const faqs = [
@@ -104,11 +117,11 @@ export default function App() {
         <div className="container mx-auto px-4 max-w-7xl flex justify-between items-center">
           {/* Logo */}
           <div className="flex items-center">
-            <img 
-              src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/logo.webp" 
-              alt="Logo" 
-              className="h-8 md:h-10 w-auto" 
-              referrerPolicy="no-referrer" 
+            <ReliableImage
+              asset={SITE_IMAGES.logo}
+              priority
+              className="h-8 md:h-10 w-auto"
+              pictureClassName="block"
             />
           </div>
 
@@ -129,7 +142,7 @@ export default function App() {
           </div>
 
           {/* Mobile Menu Btn */}
-          <button className="lg:hidden text-white" onClick={() => setMobileMenuOpen(true)}>
+          <button className="lg:hidden text-white" onClick={openMobileMenu}>
             <Menu className="w-6 h-6" />
           </button>
         </div>
@@ -150,11 +163,10 @@ export default function App() {
           className={`absolute top-0 right-0 w-[80%] max-w-sm h-full bg-white/5 backdrop-blur-2xl border-l border-white/10 p-6 flex flex-col transition-transform duration-300 ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'} shadow-2xl`}
         >
           <div className="flex justify-between items-center mb-10 mt-2">
-            <img 
-              src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/logo.webp" 
-              alt="Logo" 
-              className="h-8 w-auto" 
-              referrerPolicy="no-referrer" 
+            <ReliableImage
+              asset={SITE_IMAGES.logo}
+              className="h-8 w-auto"
+              pictureClassName="block"
             />
             <button className="text-white hover:text-[#ff3b00] transition-colors p-2" onClick={() => setMobileMenuOpen(false)}>
               <X className="w-6 h-6" />
@@ -170,12 +182,13 @@ export default function App() {
           </nav>
 
           <div className="mt-auto pb-8 flex flex-col gap-6">
-            <img 
-              src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/phones-half.webp" 
-              alt="Gadget Repair" 
-              className="w-full h-auto object-contain drop-shadow-2xl opacity-90" 
-              referrerPolicy="no-referrer"
-            />
+            {hasOpenedMobileMenu && (
+              <ReliableImage
+                asset={SITE_IMAGES.mobileMenuPhones}
+                className="w-full h-auto object-contain drop-shadow-2xl opacity-90"
+                pictureClassName="block w-full"
+              />
+            )}
             <a href="#" className="border border-[#ff3b00] bg-[#ff3b00]/10 text-[#ff3b00] hover:bg-[#ff3b00] hover:text-white px-5 py-5 rounded-xl font-bold uppercase tracking-wider text-lg transition-colors flex items-center justify-center gap-3 backdrop-blur-md w-full">
               <MessageCircle className="w-6 h-6" /> Whatsapp Kami
             </a>
@@ -187,18 +200,11 @@ export default function App() {
       <section className="relative pt-0 pb-[40px] md:pb-[56px] overflow-hidden">
         <div className="w-full relative z-10 flex flex-col items-center">
           <div className="w-full mb-8">
-            <picture className="block w-full">
-              <source
-                media="(min-width: 768px)"
-                srcSet="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/12/Gemini_Generated_Image_19ac1dfae8375287-scaled.jpeg"
-              />
-              <img 
-                src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-18-2026-11_30_57-PM.png" 
-                alt="GadgetFix Service" 
-                className="w-full h-auto object-cover shadow-2xl"
-                referrerPolicy="no-referrer"
-              />
-            </picture>
+            <ResponsiveHeroPicture
+              desktop={SITE_IMAGES.heroDesktop}
+              mobile={SITE_IMAGES.heroMobile}
+              className="w-full h-auto object-cover shadow-2xl"
+            />
           </div>
 
           <div className="container mx-auto px-[16px] max-w-[1280px] flex flex-col sm:flex-row gap-[16px] justify-center w-full">
@@ -248,11 +254,10 @@ export default function App() {
 
       {/* Promo Banner */}
       <div className="container mx-auto px-4 max-w-7xl mb-16 flex justify-center">
-        <img 
-          src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/593f30e0-4ac2-4e4f-a90f-720f28e84bf4.png" 
-          alt="Promo Banner" 
-          className="w-full max-w-5xl h-auto rounded-3xl shadow-2xl object-cover border border-white/10"
-          referrerPolicy="no-referrer"
+        <ReliableImage
+          asset={SITE_IMAGES.promoBanner}
+          className="w-full h-auto rounded-3xl shadow-2xl object-cover border border-white/10"
+          pictureClassName="block w-full max-w-5xl"
         />
       </div>
 
@@ -280,12 +285,18 @@ export default function App() {
               <div key={index} className="bg-[#1a1a1a] border border-white/5 hover:border-[#ff3b00]/50 hover:-translate-y-2 transition-all duration-300 group rounded flex flex-col items-center text-center overflow-hidden">
                 {service.image ? (
                   <div className="w-full h-48 overflow-hidden relative">
-                    <img 
-                      src={service.image} 
-                      alt={service.title} 
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+                    <ReliableImage
+                      asset={service.image}
+                      alt={service.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      pictureClassName="block w-full h-full"
+                      fallbackNode={
+                        <div className="w-full h-full bg-[#222] group-hover:bg-[#ff3b00] flex items-center justify-center transition-colors duration-300">
+                          <service.icon className="w-16 h-16 text-white" />
+                        </div>
+                      }
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-transparent to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-transparent to-transparent pointer-events-none"></div>
                   </div>
                 ) : (
                   <div className="w-full h-48 bg-[#222] group-hover:bg-[#ff3b00] flex items-center justify-center transition-colors duration-300">
@@ -386,11 +397,10 @@ export default function App() {
             
             <div className="flex flex-col items-center md:items-start">
               <div className="flex items-center justify-center md:justify-start mb-6">
-                <img 
-                  src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/logo.webp" 
-                  alt="Logo" 
-                  className="h-8 md:h-10 w-auto" 
-                  referrerPolicy="no-referrer" 
+                <ReliableImage
+                  asset={SITE_IMAGES.logo}
+                  className="h-8 md:h-10 w-auto"
+                  pictureClassName="block"
                 />
               </div>
               <p className="text-gray-400 mb-6 leading-relaxed max-w-sm">
